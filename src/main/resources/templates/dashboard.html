@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f5f5f5; }
+        h1, h2 { color: #263238; }
+    </style>
+</head>
+<body>
+<h1>Application Dashboard</h1>
+<p>Міні CRM для команд, проектів та задач.</p>
+
+<h2>Користувачі</h2>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Ім'я</th><th>Email</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.fullName}"></td>
+        <td th:text="${user.email}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Проекти</h2>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Назва</th><th>Ніша</th><th>Owner ID</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="project : ${projects}">
+        <td th:text="${project.id}"></td>
+        <td th:text="${project.name}"></td>
+        <td th:text="${project.domain}"></td>
+        <td th:text="${project.ownerId}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>Задачі</h2>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Назва</th><th>Статус</th><th>Project ID</th><th>External ID</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="task : ${tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.title}"></td>
+        <td th:text="${task.status}"></td>
+        <td th:text="${task.projectId}"></td>
+        <td th:text="${task.externalReferenceId}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
